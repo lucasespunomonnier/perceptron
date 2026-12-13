@@ -15,4 +15,5 @@ double activationsigmoide(double z);
 double prediction(perceptron *p, double *x);
 void miseajour(perceptron *p, double *x, int label);
 void entrainer(perceptron *p, dataset *d, int epoques);
+double calculAccuracy(perceptron *p, dataset *d);
 #endif

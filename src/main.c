@@ -7,14 +7,8 @@
 int main() {
     srand(time(NULL));
     printf("Début du main\n");
-    
-    perceptron *p = creaPerceptron(2, 0.1);
-    if (p == NULL) {
-        fprintf(stderr, "Erreur d'allocation du perceptron.\n");
-        return EXIT_FAILURE;
-    }
-    printf("Perceptron créé avec succès.\n");
 
+    
     dataset *ds = chargerDataset("data/champignons200.csv");
     printf("n = %d | dim = %d \n", ds->n, ds->dim);
     for(int i =0; i<(ds->n); i++){
@@ -24,8 +18,25 @@ int main() {
         printf("-> label %d \n", ds->labels[i]);
     }    
 
-    libeDataset(ds);
+    perceptron *p = creaPerceptron(ds->dim, 0.1);
+    if (p == NULL) {
+        fprintf(stderr, "Erreur d'allocation du perceptron.\n");
+        return EXIT_FAILURE;
+    }
+    printf("Perceptron créé avec succès.\n");
 
+
+    printf("Calcul de la precision\n");
+    printf("Accuracy avant enrainement %.2f\n", calculAccuracy(p, ds));
+    entrainer(p, ds, 1000);
+    printf("Accuracy après entrainement %.2f\n", calculAccuracy(p, ds));
+    printf("Poids: ");
+    for(int i=0; i<p->dimEntree; i++){
+        printf(" %.4f", p->vectPoids[i]);
+    }
+    printf("\nBiais: %.4f\n", p->biais);
+
+    libeDataset(ds);
     libePerceptron(p);
  
     printf("Fin du main, mémoire libérée.\n");

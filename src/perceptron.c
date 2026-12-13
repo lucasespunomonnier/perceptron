@@ -80,3 +80,22 @@ void entrainer(perceptron *p, dataset *d, int epoques){
     }
 }
 
+double calculAccuracy(perceptron *p, dataset *d){
+    double bien = 0;
+    for(int i =0; i<d->n; i++){
+        int classe;
+        if(prediction(p, d->caracteristique[i]) >= 0.5){
+            classe =1;
+        }
+        else{
+            classe = 0;
+        }
+        if(classe == d->labels[i]){
+            bien = bien +1;
+        }
+    }
+    double resu = bien/d->n;
+    return resu;
+}
+
+
