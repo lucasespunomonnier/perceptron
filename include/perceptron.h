@@ -1,5 +1,6 @@
 #ifndef PERCEPTRON_H
 #define PERCEPTRON_H
+#include "dataset.h"
 typedef struct perceptron_s{
     int dim;
     double *vectPoids;
@@ -10,6 +11,8 @@ typedef struct perceptron_s{
 
 perceptron *creaPerceptron(int dimin, double taux);
 void libePerceptron(perceptron *p);
-double activationsigmoide(int z);
+double activationsigmoide(double z);
 double prediction(perceptron *p, double *x);
+void miseajour(perceptron *p, double *x, int label);
+void entrainer(perceptron *p, dataset *d, int epoques);
 #endif

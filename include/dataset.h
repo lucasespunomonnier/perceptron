@@ -10,4 +10,5 @@ typedef struct dataset_s{
 dataset *creaDataset(int n, int dim);
 void libeDataset(dataset *d);
 dataset *chargerDataset(char *path);
+void melanger(dataset *d);
 #endif

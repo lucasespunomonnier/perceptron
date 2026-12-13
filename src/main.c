@@ -1,9 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include "perceptron.h"
 #include "dataset.h"
 
 int main() {
+    srand(time(NULL));
     printf("Début du main\n");
     
     perceptron *p = creaPerceptron(2, 0.1);

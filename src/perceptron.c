@@ -47,18 +47,18 @@ void libePerceptron(perceptron *p){
     free(p);
 }
 
-double activationsigmoide(int z){
+double activationsigmoide(double z){
     double sig;
     sig = 1/(1+exp(-z));
     return sig;
 }
 
 double prediction(perceptron *p, double *x){
-    float somme = 0.0;
+    double somme = 0.0;
     for(int i=0; i<p->dimEntree; i++){
         somme += p->vectPoids[i] * x[i];
     }
-    float z = somme + p->biais;
+    double z = somme + p->biais;
     return activationsigmoide(z);
 }
 
@@ -67,13 +67,13 @@ void miseajour(perceptron *p, double *x, int label){
     for(int i =0; i<p->dimEntree; i++){
         p->vectPoids[i] += p->tauxAppren * (label - y) * x[i];
     }
-    p->biais = p->biais + (label - y);
+    p->biais = p->biais + p->tauxAppren * (label - y);
 }
 
 void entrainer(perceptron *p, dataset *d, int epoques){
     for(int i =0; i<epoques; i++){
         melanger(d);
-        for(int j =0; i<d->n; i++){
+        for(int j =0; j<d->n; j++){
             miseajour(p, d->caracteristique[j], d->labels[j]);
         }
 

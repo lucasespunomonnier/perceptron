@@ -72,7 +72,7 @@ dataset *chargerDataset(char *path){
     int nb_col = 0;
 
     while(fgets(ligne, sizeof(ligne), fd) != NULL){
-        if(ligne[0] == NULL){
+        if(ligne[0] == '\n' || ligne[0] == '\r'){
             continue;
         }
 
@@ -101,7 +101,7 @@ dataset *chargerDataset(char *path){
     int i = 0;
 
     while(i < n && fgets(ligne, sizeof(ligne), fd) != NULL){
-        if(ligne[0] == NULL){
+        if(ligne[0] == '\n' || ligne[0] == '\r'){
             continue;
         }
         char *tok = strtok(ligne, ",");
@@ -118,4 +118,20 @@ dataset *chargerDataset(char *path){
     }
     fclose(fd);
     return d;
+}
+
+void melanger(dataset *d){
+    if(d == NULL){
+        return;
+    }
+    for(int i = d->n-1; i>0; i--){
+        int j = rand() %(i+1);
+        double *ligneTemp = d->caracteristique[i];
+        d->caracteristique[i] = d->caracteristique[j];
+        d->caracteristique[j] = ligneTemp;
+
+        int labelTemp = d->labels[i];
+        d->labels[i] = d->labels[j];
+        d->labels[j] = labelTemp;
+    }
 }
