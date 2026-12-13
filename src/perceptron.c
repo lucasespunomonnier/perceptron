@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include "perceptron.h"
-
+#include "dataset.h"
 /*
     Alloue dynamiquemennt et initialise un perceptron avce des poids et un biais a 0
     Paramètres: dimin (dimension d'entrée) taux (taux d'apprentissage)
@@ -61,3 +61,22 @@ double prediction(perceptron *p, double *x){
     float z = somme + p->biais;
     return activationsigmoide(z);
 }
+
+void miseajour(perceptron *p, double *x, int label){
+    double y = prediction(p, x);
+    for(int i =0; i<p->dimEntree; i++){
+        p->vectPoids[i] += p->tauxAppren * (label - y) * x[i];
+    }
+    p->biais = p->biais + (label - y);
+}
+
+void entrainer(perceptron *p, dataset *d, int epoques){
+    for(int i =0; i<epoques; i++){
+        melanger(d);
+        for(int j =0; i<d->n; i++){
+            miseajour(p, d->caracteristique[j], d->labels[j]);
+        }
+
+    }
+}
+
