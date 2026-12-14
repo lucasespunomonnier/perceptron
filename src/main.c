@@ -5,9 +5,8 @@
 #include "dataset.h"
 
 int main() {
-    srand(time(NULL));
     printf("Début du main\n");
-
+    srand(time(NULL));
     
     dataset *ds = chargerDataset("data/champignons200.csv");
     printf("n = %d | dim = %d \n", ds->n, ds->dim);
@@ -26,6 +25,10 @@ int main() {
     printf("Perceptron créé avec succès.\n");
 
 
+    dataset *train = NULL;
+    dataset *test = NULL;
+    separerDataset(ds, 0.8, &train, &test);
+
     printf("Calcul de la precision\n");
     printf("Accuracy avant enrainement %.2f\n", calculAccuracy(p, ds));
     entrainer(p, ds, 1000);
@@ -35,6 +38,11 @@ int main() {
         printf(" %.4f", p->vectPoids[i]);
     }
     printf("\nBiais: %.4f\n", p->biais);
+
+
+
+
+
 
     libeDataset(ds);
     libePerceptron(p);

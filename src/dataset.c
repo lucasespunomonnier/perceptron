@@ -135,3 +135,81 @@ void melanger(dataset *d){
         d->labels[j] = labelTemp;
     }
 }
+
+int separerDataset(dataset *d, double ratio, dataset **train, dataset **test){
+    int ntrain = (int)d->n*ratio;
+    int ntest = d->n - ntrain;
+
+    
+    *train = creaDataset(ntrain, d->dim);
+    if(*train == NULL){
+        return 1;
+    }
+    *test = creaDataset(ntest, d->dim);
+    if(*test == NULL){
+        libeDataset(*train);
+        *train = NULL;
+        return 1;
+    }
+
+    for(int i =0; i<d->n; i++){
+        if(i<ntrain){
+            for(int j =0; j<d->dim; j++){
+                (*train)->caracteristique[i][j] = d->caracteristique[i][j];
+            }
+            (*train)->labels[i] = d->labels[i];
+        }
+
+        else{
+            for(int j =0; j<d->dim; j++){
+                (*test)->caracteristique[i - ntrain][j] = d->caracteristique[i][j];
+            }
+            (*test)->labels[i - ntrain] = d->labels[i];
+        }
+    }
+    return 0;
+}
+
+
+normalisation *calculNormalisation(dataset *d){
+    normalisation *norma = malloc(sizeof(normalisation));
+
+    norma->dim = d->dim;
+    norma->min = malloc(d->dim*sizeof(double));
+    norma->max = malloc(d->dim*sizeof(double));
+
+    for(int i =0; i<d->dim; i++){
+        norma->min[i] = d->caracteristique[0][i];
+        norma->max[i] = d->caracteristique[0][i];
+        for(int j=0; j<d->n; j++){
+            if(d->caracteristique[j][i] < norma->min[i]){
+                norma->min[i] = d->caracteristique[j][i];
+            }
+            if(d->caracteristique[j][i] > norma->max[i]){
+                norma->max[i] = d->caracteristique[j][i];
+            }
+        }
+        
+    }
+    return norma;
+}
+void appliqueNormalisation(dataset *d, normalisation *norma){
+    for(int i =0; i<d->n; i++){
+        for(int j =0; j<d->dim; j++){
+            if(norma->max[j] == norma->min[j]){
+                d->caracteristique[i][j] = 0.0;
+            }
+            else{
+                d->caracteristique[i][j] = (d->caracteristique[i][j] - norma->min[j])/(norma->max[j] - norma->min[j]);
+            }
+        }
+    }
+}
+void libeNormalisation(normalisation *norma){
+    if(norma == NULL){
+        return;
+    }
+    free(norma->min);
+    free(norma->max);
+    free(norma);
+}
