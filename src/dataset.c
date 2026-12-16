@@ -72,19 +72,15 @@ dataset *chargerDataset(char *path){
     int nb_col = 0;
 
     while(fgets(ligne, sizeof(ligne), fd) != NULL){
-        if(ligne[0] == '\n' || ligne[0] == '\r'){
-            continue;
-        }
-
         if(n == 0){
             nb_col = 1;
-            for(int i = 0; ligne[i] != '\0'; i++){
+            for(int i =0; ligne[i] != '\0'; i++){
                 if(ligne[i] == ','){
-                    nb_col ++;
+                    nb_col = nb_col + 1;
                 }
             }
         }
-        n++;
+        n ++;
     }
 
     int dim  = nb_col - 1;
@@ -98,24 +94,13 @@ dataset *chargerDataset(char *path){
 
     // Remplir le dataset 
     rewind(fd);
-    int i = 0;
-
-    while(i < n && fgets(ligne, sizeof(ligne), fd) != NULL){
-        if(ligne[0] == '\n' || ligne[0] == '\r'){
-            continue;
-        }
-        char *tok = strtok(ligne, ",");
+    for(int i =0; i<n; i++){
         for(int j =0; j<dim; j++){
-            if(tok != NULL){
-                d->caracteristique[i][j] = atof(tok);
-                tok = strtok(NULL, ",");
-            }
+            fscanf(fd, "%lf,", &d->caracteristique[i][j]);
         }
-        if(tok != NULL){
-            d->labels[i] = atoi(tok);
-        }
-        i++;
+        fscanf(fd, "%d", &d->labels[i]);
     }
+
     fclose(fd);
     return d;
 }
