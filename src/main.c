@@ -15,7 +15,7 @@ int main(int argc, char *argv[]) {
     int epoques = 1000;
     double lr = 0.1;
     double ratio_entrainement = 1.0;
-    int normalisation = 0;
+    int normaliser = 0;
 
     char *chemin = argv[1];
 
@@ -32,45 +32,74 @@ int main(int argc, char *argv[]) {
     }
 
     if(argc > 5){
-        sscanf(argv[5], "%d", &normalisation);
+        sscanf(argv[5], "%d", &normaliser);
     }
     
     srand(time(NULL));
 
-
     printf("Début du main\n");
 
-    
     dataset *ds = chargerDataset(chemin);
-    printf("n = %d | dim = %d \n", ds->n, ds->dim);
-    for(int i =0; i<(ds->n); i++){
-        for(int j =0; j<(ds->dim); j++){
-            printf("%g ", ds->caracteristique[i][j]);
+    printf("n = %d et dim = %d\n", ds->n, ds->dim);
+
+    // Séparation train/test 
+    dataset *train;
+    dataset *test;
+    if(ratio_entrainement < 1.0){
+        train = NULL;
+        test = NULL;
+        if(separerDataset(ds, ratio_entrainement, &train, &test) != 0){
+            fprintf(stderr, "Impossible de séparer de dataset \n");
+            libeDataset(ds);
+            return 1;
         }
-        printf("-> label %d \n", ds->labels[i]);
-    }    
+        printf("Le dataset a été séparé (%d champignons pour train et %d champignons pour test)\n", train->n, test->n);
+    }
+    else{
+        train = ds;
+        test = NULL;
+    }
+
+    // Normalisation 
+    normalisation *norma = NULL;
+    if(normaliser == 1){
+        norma = calculNormalisation(train);
+        appliqueNormalisation(train, norma);
+        if(test != NULL){
+            appliqueNormalisation(test, norma);
+        }
+    }
 
     perceptron *p = creaPerceptron(ds->dim, lr);
-    if (p == NULL) {
-        fprintf(stderr, "Erreur d'allocation du perceptron.\n");
-        return EXIT_FAILURE;
+    if (p == NULL){
+        fprintf(stderr, "Erreur d'allocation du perceptron\n");
+        libeNormalisation(norma);
+        if(test != NULL){
+            libeDataset(train);
+            libeDataset(test);
+        }
+        libeDataset(ds);
+        return 1;
     }
-    printf("Perceptron créé avec succès.\n");
 
 
     printf("Calcul de la precision :\n");
-    printf("    Accuracy avant enrainement %.2f\n", calculAccuracy(p, ds));
-    entrainer(p, ds, epoques);
-    printf("    Accuracy après entrainement %.2f\n", calculAccuracy(p, ds));
+    printf("    Accuracy avant enrainement %.2f\n", calculAccuracy(p, train));
+    entrainer(p, train, epoques);
+    printf("    Accuracy après entrainement %.2f\n", calculAccuracy(p, train));
     printf("Poids: ");
     for(int i=0; i<p->dimEntree; i++){
         printf(" %.4f", p->vectPoids[i]);
     }
     printf("\nBiais: %.4f\n", p->biais);
 
-    libeDataset(ds);
+    
     libePerceptron(p);
- 
+    libeNormalisation(norma);
+    libeDataset(train);
+    libeDataset(test);
+    libeDataset(ds);
+
     printf("Fin du main, mémoire libérée.\n");
     return EXIT_SUCCESS;
 }
