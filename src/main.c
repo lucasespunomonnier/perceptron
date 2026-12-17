@@ -96,8 +96,12 @@ int main(int argc, char *argv[]) {
     
     libePerceptron(p);
     libeNormalisation(norma);
-    libeDataset(train);
-    libeDataset(test);
+    if(test != NULL){
+
+        libeDataset(train);
+        libeDataset(test);
+
+    }    
     libeDataset(ds);
 
     printf("Fin du main, mémoire libérée.\n");

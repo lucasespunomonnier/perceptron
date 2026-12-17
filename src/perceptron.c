@@ -1,8 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <stdbool.h>
 #include "perceptron.h"
 #include "dataset.h"
+
 /*
     Alloue dynamiquemennt et initialise un perceptron avce des poids et un biais a 0
     Paramètres: dimin (dimension d'entrée) taux (taux d'apprentissage)
@@ -98,4 +100,41 @@ double calculAccuracy(perceptron *p, dataset *d){
     return resu;
 }
 
+void calculMatriceConfusion(perceptron *p, dataset *d, bool classePos, matriceConfusion *matrice){
+    matrice->TP = 0;
+    matrice->TN = 0;
+    matrice->FP = 0;
+    matrice->FN = 0;
 
+    for(int i =0; i<d->n; i++){
+        bool classe;
+        if(prediction(p, d->caracteristique[i]) >= 0.5){
+            classe = true;
+        }
+        else{
+            classe = false;
+        }
+
+        bool predPos = false;
+        if(classe == classePos){
+            predPos = true;
+        } 
+
+        bool reelPos = false;
+        if(classePos = d->labels[i]){
+            reelPos = true;
+        }
+        if(predPos && reelPos){
+            matrice->TP ++;
+        }
+        if(predPos && !reelPos){
+            matrice->FP ++;
+        }
+        if(!predPos && !reelPos){
+            matrice->TN ++;
+        }
+        if(!predPos && reelPos){
+            matrice->FN ++;
+        }       
+    }
+}

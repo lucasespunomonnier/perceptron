@@ -8,6 +8,13 @@ typedef struct perceptron_s{
     int dimEntree;
     double tauxAppren;
 }perceptron;
+typedef struct matriceConfusion_s{
+    int TP;
+    int TN; 
+    int FP;
+    int FN;
+}matriceConfusion;
+
 
 
 /*
@@ -46,4 +53,5 @@ double prediction(perceptron *p, double *x);
 void miseajour(perceptron *p, double *x, int label);
 void entrainer(perceptron *p, dataset *d, int epoques);
 double calculAccuracy(perceptron *p, dataset *d);
+void calculMatriceConfusion(perceptron *p, dataset *d, int classePos, matriceConfusion matrice);
 #endif
