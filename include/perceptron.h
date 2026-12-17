@@ -2,7 +2,6 @@
 #define PERCEPTRON_H
 #include "dataset.h"
 typedef struct perceptron_s{
-    int dim;
     double *vectPoids;
     double biais;
     int dimEntree;
@@ -53,5 +52,9 @@ double prediction(perceptron *p, double *x);
 void miseajour(perceptron *p, double *x, int label);
 void entrainer(perceptron *p, dataset *d, int epoques);
 double calculAccuracy(perceptron *p, dataset *d);
-void calculMatriceConfusion(perceptron *p, dataset *d, int classePos, matriceConfusion matrice);
+void calculMatriceConfusion(perceptron *p, dataset *d, bool classePos, matriceConfusion *matrice);
+double calculAccuracyMatrice(matriceConfusion *matrice);
+double calculPrecisionMatrice(matriceConfusion *matrice);
+double calculRappelMatrice(matriceConfusion *matrice);
+double calculF1Matrice(matriceConfusion *matrice);
 #endif

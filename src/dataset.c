@@ -64,7 +64,7 @@ dataset *chargerDataset(char *path){
     FILE *fd = fopen(path, "r");
     if(fd == NULL){
         fprintf(stderr, "Une erreur lors de l'ouverture d'un fichier\n");
-        exit(EXIT_FAILURE);
+        return NULL;
     }
 
     char ligne[1024];
@@ -89,7 +89,7 @@ dataset *chargerDataset(char *path){
     if(d == NULL){
         fprintf(stderr, "Erreur d'allocation du dataset\n");
         fclose(fd);
-        exit(EXIT_FAILURE);
+        return NULL;
     }
 
     // Remplir le dataset 
@@ -122,7 +122,7 @@ void melanger(dataset *d){
 }
 
 int separerDataset(dataset *d, double ratio, dataset **train, dataset **test){
-    int ntrain = (int)d->n*ratio;
+    int ntrain = (d->n)*(ratio);
     int ntest = d->n - ntrain;
 
     
@@ -159,9 +159,19 @@ int separerDataset(dataset *d, double ratio, dataset **train, dataset **test){
 normalisation *calculNormalisation(dataset *d){
     normalisation *norma = malloc(sizeof(normalisation));
 
+    if(norma == NULL){
+        return NULL;
+    }
     norma->dim = d->dim;
     norma->min = malloc(d->dim*sizeof(double));
     norma->max = malloc(d->dim*sizeof(double));
+
+    if(norma->min == NULL || norma->max == NULL){
+        free(norma->min);
+        free(norma->max);
+        free(norma);
+        return NULL;
+    }
 
     for(int i =0; i<d->dim; i++){
         norma->min[i] = d->caracteristique[0][i];

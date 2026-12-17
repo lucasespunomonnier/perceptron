@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <stdbool.h>
 #include "perceptron.h"
 #include "dataset.h"
 
@@ -40,6 +41,9 @@ int main(int argc, char *argv[]) {
     printf("Début du main\n");
 
     dataset *ds = chargerDataset(chemin);
+    if(ds == NULL){
+        return 1;
+    }
     printf("n = %d et dim = %d\n", ds->n, ds->dim);
 
     // Séparation train/test 
@@ -84,26 +88,37 @@ int main(int argc, char *argv[]) {
 
 
     printf("Calcul de la precision :\n");
-    printf("    Accuracy avant enrainement %.2f\n", calculAccuracy(p, train));
+    printf("    Accuracy avant entrainement %lf\n", calculAccuracy(p, train));
     entrainer(p, train, epoques);
-    printf("    Accuracy après entrainement %.2f\n", calculAccuracy(p, train));
+    printf("    Accuracy après entrainement %lf\n", calculAccuracy(p, train));
     printf("Poids: ");
     for(int i=0; i<p->dimEntree; i++){
-        printf(" %.4f", p->vectPoids[i]);
+        printf(" %lf", p->vectPoids[i]);
     }
-    printf("\nBiais: %.4f\n", p->biais);
+    printf("\nBiais: %lf\n", p->biais);
 
-    
+    if(test != NULL){
+        matriceConfusion matrice;
+        bool classePos = true;
+        calculMatriceConfusion(p, test, classePos, &matrice);
+        printf("Matrice de confusion\n");
+        printf("    TP = %d     FN = %d\n", matrice.TP, matrice.FN);
+        printf("    FP = %d     TN = %d\n", matrice.FP, matrice.TN);
+        printf("Mesures\n");
+        printf("    Accuracy: %lf\n", calculAccuracyMatrice(&matrice));
+        printf("    Précision: %lf\n", calculPrecisionMatrice(&matrice));
+        printf("    Rappel: %lf\n", calculRappelMatrice(&matrice));
+        printf("    Score F1: %lf\n", calculF1Matrice(&matrice));
+    }
+
     libePerceptron(p);
     libeNormalisation(norma);
     if(test != NULL){
-
         libeDataset(train);
         libeDataset(test);
-
     }    
     libeDataset(ds);
 
     printf("Fin du main, mémoire libérée.\n");
-    return EXIT_SUCCESS;
+    return 0;
 }

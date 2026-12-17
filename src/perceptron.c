@@ -121,9 +121,10 @@ void calculMatriceConfusion(perceptron *p, dataset *d, bool classePos, matriceCo
         } 
 
         bool reelPos = false;
-        if(classePos = d->labels[i]){
+        if(classePos == d->labels[i]){
             reelPos = true;
         }
+
         if(predPos && reelPos){
             matrice->TP ++;
         }
@@ -137,4 +138,40 @@ void calculMatriceConfusion(perceptron *p, dataset *d, bool classePos, matriceCo
             matrice->FN ++;
         }       
     }
+}
+
+double calculAccuracyMatrice(matriceConfusion *matrice){
+    double num = matrice->TP + matrice->TN;
+    double den = matrice->TP + matrice->FP + matrice->TN + matrice->FN;
+    if(den == 0){
+        return 0.0;
+    }
+    return num/den;
+}
+
+double calculPrecisionMatrice(matriceConfusion *matrice){
+    double num = matrice->TP;
+    double den = matrice->TP + matrice->FP;
+    if(den == 0){
+        return 0.0;
+    }
+    return num/den;
+}
+
+double calculRappelMatrice(matriceConfusion *matrice){
+    double num = matrice->TP;
+    double den = matrice->TP + matrice->FN;
+    if(den == 0){
+        return 0.0;
+    }
+    return num/den;
+}
+
+double calculF1Matrice(matriceConfusion *matrice){
+    double num = 2 * calculPrecisionMatrice(matrice) * calculRappelMatrice(matrice);
+    double den = calculPrecisionMatrice(matrice) + calculRappelMatrice(matrice);
+    if(den == 0){
+        return 0.0;
+    }
+    return num/den;
 }
