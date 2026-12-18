@@ -5,17 +5,12 @@
 #include "perceptron.h"
 #include "dataset.h"
 
-/*
-    Alloue dynamiquemennt et initialise un perceptron avce des poids et un biais a 0
-    Paramètres: dimin (dimension d'entrée) taux (taux d'apprentissage)
-    Retourne un pointeur vers perceptron ou NULL 
-*/
 perceptron *creaPerceptron(int dimin, double taux){
 
     if(dimin<= 0){
         return NULL;
     }
-    /*Initialisation*/
+    //Initialisation
     perceptron *p = malloc(sizeof(perceptron));
     if(p == NULL){
         return NULL;

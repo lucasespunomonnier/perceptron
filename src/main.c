@@ -88,14 +88,17 @@ int main(int argc, char *argv[]) {
 
 
     printf("Calcul de la precision :\n");
-    printf("    Accuracy avant entrainement %lf\n", calculAccuracy(p, train));
+    printf("    Accuracy train avant entrainement %lf\n", calculAccuracy(p, train));
     entrainer(p, train, epoques);
-    printf("    Accuracy après entrainement %lf\n", calculAccuracy(p, train));
+    printf("    Accuracy train après entrainement %lf\n", calculAccuracy(p, train));
+    printf("    Accuracy test %lf\n", calculAccuracy(p, test));
+
     printf("Poids: ");
     for(int i=0; i<p->dimEntree; i++){
         printf(" %lf", p->vectPoids[i]);
     }
-    printf("\nBiais: %lf\n", p->biais);
+    printf("\n");
+    printf("Biais: %lf\n", p->biais);
 
     if(test != NULL){
         matriceConfusion matrice;

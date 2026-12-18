@@ -90,7 +90,39 @@ Fonction pour separer un dataset en deux parties
 */
 int separerDataset(dataset *d, double ratio, dataset **train, dataset **test);
 
+/*
+Fonction de normalisation 
+    Recois 
+        un pointeur vers dataset d 
+    Fait 
+        calcule les parametres de normalisation d'un dataset donné 
+    Renvoie 
+        un pointeur vers une structure normalisation 
+    Memoire 
+        l'appelant doit liberer l'espace memoire avec la fonction libeNormalisation 
+*/
 normalisation *calculNormalisation(dataset *d);
+
+/*
+Fonction d'application de normalisation
+    Recois 
+        un pointeur vers structure dataset d
+        un pointeur vers structure normalisation norma 
+    Fait 
+        applique la normalisation (x-min)/(max-min)a chaque valeurs d'un dataset en place 
+    Renvoie 
+        ne renvoie rien 
+*/
 void appliqueNormalisation(dataset *d, normalisation *norma);
+
+/*
+Fonction de liberation d'une structure normalisation 
+    Recois 
+        un pointeur vers normalisation norma 
+    Fait 
+        libere la memoire des parametres de normalisation 
+    Renvoie 
+        ne renvoie rien 
+*/
 void libeNormalisation(normalisation *norma);
 #endif
